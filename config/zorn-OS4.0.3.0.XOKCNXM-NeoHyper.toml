@@ -1,0 +1,108 @@
+[device]
+codename = "zorn"
+brand = "Redmi"
+model = "REDMI K80"
+ab = true
+soc = { hans = "第三代骁龙®8移动平台", hant = "Snapdragon® 8 Gen 3 行動平台", en = "Snapdragon® 8 Gen 3 Mobile Platform" }
+os_version_prop = "ro.mi.os.version.incremental"
+
+[display]
+width = 1440
+height = 3200
+density = 560
+
+[modules]
+sources = ["vendor_boot", "vendor_dlkm", "vendor", "system_dlkm"]
+load = ["focaltech_touch", "nxp-nci"]
+
+[touch]
+writes = [{ path = "/sys/class/touch/touch_dev/enable_touch_raw", value = "0" }]
+
+[[owners]]
+user = "nfc"
+group = "nfc"
+mode = 0o660
+paths = ["/dev/nq-nci"]
+
+[firmware]
+partition = "modem"
+
+[partitions]
+mounted = ["persist"]
+
+[logd]
+libraries = ["/mnt/system/system/lib64/libsysutils.so", "/mnt/system/system/lib64/libcap.so"]
+
+[[service]]
+path = "/vendor/bin/sh"
+args = ["/vendor/bin/init.kernel.post_boot.sh"]
+libraries = ["/system/lib64", "/vendor/lib64"]
+oneshot = true
+user = "root"
+groups = ["root", "system", "wakelock", "graphics"]
+
+[[service]]
+path = "/system/bin/sh"
+args = ["-c", "k=$(/system/bin/uname -r); for f in \"/system_dlkm/lib/modules/$k/kernel/net/rfkill/rfkill.ko\" \"/system_dlkm/lib/modules/$k/rfkill.ko\"; do [ -f \"$f\" ] && /system/bin/insmod \"$f\" && break; done; true"]
+libraries = ["/system/lib64"]
+oneshot = true
+user = "root"
+groups = ["root"]
+
+[[service]]
+path = "/system/bin/skyward_suspend_stub"
+libraries = ["/system/lib64"]
+oneshot = false
+user = "root"
+groups = ["root", "system", "wakelock"]
+ready_service = "android.system.suspend.ISystemSuspend/default"
+
+[wlan]
+modules = ["rfkill", "qca_cld3_kiwi_v2"]
+writes = [{ path = "/sys/kernel/cnss/fs_ready", value = "1" }]
+firmware = [
+    { name = "wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini", path = "/vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini" },
+    { name = "wlan/qca_cld/kiwi_v2/wlan_mac.bin", path = "/mnt/vendor/persist/wlan/wlan_mac.bin", optional = true },
+]
+interface = "wlan0"
+supplicant = "/vendor/bin/hw/wpa_supplicant"
+libraries = ["/system/lib64", "/vendor/lib64", "/vendor/lib64/hw", "/apex/com.android.vndk.v34/lib64", "/mnt/system/system/lib64", "/mnt/system/system/lib64/bootstrap"]
+service = "android.hardware.wifi.supplicant.ISupplicant/default"
+probe = "http://connect.rom.miui.com/generate_204"
+
+[update]
+server = "https://update.miui.com/updates/miotaV3.php"
+
+[stock]
+version = "OS4.0.3.0.XOKCNXM"
+package = "https://local/NeoHyper-2.0.9.0-zorn-ota_full-OS4.0.3.0.XOKCNXM-nemo-17.0-e57f92c5f0.zip"
+recovery = "908fc7b9ccaa1a400458358cf121c752cbc357ba7581b442fc5e0514880fea45"
+
+[backup]
+efs = ["modemst1", "modemst2", "fsg", "fsc", "persist"]
+data_skipped = [
+    "vendor/tzstorage",
+    "vendor/qtee",
+    "vendor/mitee",
+    "vendor/goodix",
+    "vendor/fingerprint",
+    "vendor/fpdata",
+    "vendor/misc/mi_fp",
+]
+
+[wipe]
+logs = [
+    "/data/miuilog",
+    "/data/vendor/diag",
+    "/data/vendor/bsplog",
+    "/data/vendor/log",
+    "/data/vendor/ramdump",
+    "/data/vendor/ramdump_ssr",
+    "/data/vendor/ssrdump",
+    "/data/vendor/tombstones",
+    "/data/vendor/wlan_logs",
+]
+
+[haptics]
+resonance = "/sys/class/qcom-haptics/lra_frequency_hz"
+strength = { lightest = 0.25, strongest = 0.75 }
