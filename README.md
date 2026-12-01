@@ -6,7 +6,9 @@
 
 - **机型**: Redmi K80 (`zorn`, Snapdragon 8 Gen 3 / SM8650)
 - **基础版本**: Skyward Recovery `v0.5.0`
-- **适配系统**: HyperOS 4 / Android 17 (`OS4.0.0.12.XOKCNXM`, `NeoHyper 2.0.4.0`)
+- **适配系统**:
+  - HyperOS 4 / Android 17 (`OS4.0.3.0.XOKCNXM`, `NeoHyper 2.0.9.0`)
+  - HyperOS 4 / Android 17 (`OS4.0.0.12.XOKCNXM`, `NeoHyper 2.0.4.0`)
 
 ## 实机已验证功能
 
@@ -29,14 +31,28 @@
 
 ## 刷入方式
 
-1. 从 GitHub Releases 下载并**解压** `.zip` 压缩包，得到 `.img` 镜像文件。
+1. 从 GitHub Releases 下载并**解压**对应当前系统版本的 `.zip` 压缩包，得到 `.img` 镜像文件（例如 `OS4.0.3.0.XOKCNXM` 对应 `skyward-v0.5.0-zorn-OS4.0.3.0.XOKCNXM-NeoHyper.img`）。
 2. 在设备进入 Bootloader / Fastboot 模式后执行：
    ```bash
+   # NeoHyper 2.0.9.0 (OS4.0.3.0.XOKCNXM)
+   fastboot flash recovery skyward-v0.5.0-zorn-OS4.0.3.0.XOKCNXM-NeoHyper.img
+   fastboot reboot recovery
+
+   # NeoHyper 2.0.4.0 (OS4.0.0.12.XOKCNXM)
    fastboot flash recovery skyward-v0.5.0-zorn-OS4.0.0.12.XOKCNXM-NeoHyper-final.img
    fastboot reboot recovery
    ```
 
 ## 校验信息 (SHA-256)
+
+### OS4.0.3.0.XOKCNXM (`NeoHyper 2.0.9.0`)
+
+```text
+4a604d78ca92a469f99ae85a04468e19a00ba73a635f6a57b439a3dec8790fb8  skyward-v0.5.0-zorn-OS4.0.3.0.XOKCNXM-NeoHyper.img
+5136aa78b15e02817f8c6faecf3e3763bcc86d9f7235a6d88f3afae320a9028d  skyward-v0.5.0-zorn-OS4.0.3.0.XOKCNXM-NeoHyper.zip
+```
+
+### OS4.0.0.12.XOKCNXM (`NeoHyper 2.0.4.0`)
 
 ```text
 1be14ae84aacbd5693b5dbf8c59713c6947547e7f4a01c8d7580725f3247f460  skyward-v0.5.0-zorn-OS4.0.0.12.XOKCNXM-NeoHyper-final.img
